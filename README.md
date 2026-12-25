@@ -218,14 +218,6 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 - **End-to-End Walkthrough:** [`01_data_understanding.ipynb`](./notebooks/01_data_understanding.ipynb) → [`02_eda.ipynb`](./notebooks/02_eda.ipynb) → [`03_model_training.ipynb`](./notebooks/03_model_training.ipynb) → [`04_model_evaluation.ipynb`](./notebooks/04_model_evaluation.ipynb)
 - **Zero-Setup Cloud Run:** Open [`google_colab_notebook.ipynb`](./google_colab_notebook.ipynb) directly in [Google Colab](https://colab.research.google.com/github/SayuruPabasara/Online-Shopping-Purchase-Intention-Prediction/blob/main/google_colab_notebook.ipynb) (auto-fetches the UCI dataset if missing).
 
-### 3. Cloud Deployment (Free Tier)
-
-Deploy the interactive **PurchaseSense** Streamlit app directly from `main` on [Streamlit Community Cloud](https://share.streamlit.io/):
-
-1. Sign in to [share.streamlit.io](https://share.streamlit.io/) → **Create app** → **Deploy a public app from GitHub**.
-2. Select this repository, branch `main`, and set **Main file path** to `deployment/app.py`.
-3. Under **Advanced settings**, select **Python `3.11`** (required by `scikit-learn==1.8.0` in `deployment/requirements.txt`) and click **Deploy**.
-
 ---
 
 ## 🌐 API Reference
