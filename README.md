@@ -196,8 +196,8 @@ pip install -r requirements.txt
 
 ### 2. Launch the Applications
 
-#### Option A - Streamlit Shopper Segment Finder (`deployment/`)
-Interactive **PurchaseSense** web UI with preset visitor personas (*Quick Exit*, *Casual Browser*, *Engaged Shopper*) and custom session inputs:
+#### Option A - Streamlit Interactive Web App (`deployment/`)
+Unified **PurchaseSense** web UI with two tabs: **Purchase Intention Prediction** (Random Forest, SVM, and Decision Tree with side-by-side comparison) and **Shopper Segment Finder** (K-Means visitor personas):
 
 ```bash
 python -m streamlit run deployment/app.py

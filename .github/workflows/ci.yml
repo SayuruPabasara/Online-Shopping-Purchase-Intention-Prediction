@@ -48,6 +48,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r deployment/requirements.txt
 
-      - name: Verify K-Means inference pipeline
-        run: python deployment/predict.py
+      - name: Verify K-Means and supervised inference pipelines
+        run: |
+          python deployment/predict.py
+          python deployment/purchase_predict.py
 
