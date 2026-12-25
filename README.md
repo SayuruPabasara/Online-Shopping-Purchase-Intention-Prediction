@@ -218,6 +218,27 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 - **End-to-End Walkthrough:** [`01_data_understanding.ipynb`](./notebooks/01_data_understanding.ipynb) → [`02_eda.ipynb`](./notebooks/02_eda.ipynb) → [`03_model_training.ipynb`](./notebooks/03_model_training.ipynb) → [`04_model_evaluation.ipynb`](./notebooks/04_model_evaluation.ipynb)
 - **Zero-Setup Cloud Run:** Open [`google_colab_notebook.ipynb`](./google_colab_notebook.ipynb) directly in [Google Colab](https://colab.research.google.com/github/SayuruPabasara/Online-Shopping-Purchase-Intention-Prediction/blob/main/google_colab_notebook.ipynb) (auto-fetches the UCI dataset if missing).
 
+### 3. Cloud Deployment (Free Tier)
+
+Both applications deploy independently from `main` with zero infrastructure management:
+
+| Service | Platform | Live URL | Config |
+| :--- | :--- | :--- | :--- |
+| **Shopper Segment Finder (Streamlit UI)** | [Streamlit Community Cloud](https://share.streamlit.io/) | `https://<your-streamlit-app>.streamlit.app` *(update after deploy)* | `deployment/app.py` + `deployment/requirements.txt` (Python `3.11`) |
+| **Prediction & Evaluation API (FastAPI)** | [Render](https://render.com/) | `https://<your-render-service>.onrender.com/docs` *(update after deploy)* | [`render.yaml`](./render.yaml) Blueprint |
+
+#### Deploy FastAPI Backend to Render
+1. Sign in to [Render](https://dashboard.render.com/) → **New +** → **Blueprint**.
+2. Connect this GitHub repository — Render automatically detects [`render.yaml`](./render.yaml) and configures the Python `3.11` environment, build/start commands, and `/api/health` check.
+3. Optional environment variables:
+   - `ALLOWED_ORIGINS`: Comma-separated allowed CORS origins (defaults to `*`).
+   - `RETRAIN_API_KEY`: Leave unset to keep `POST /api/retrain` disabled on the free tier (`503`), or set a secret key and pass it via the `X-API-Key` header.
+
+#### Deploy Streamlit UI to Streamlit Community Cloud
+1. Sign in to [share.streamlit.io](https://share.streamlit.io/) → **Create app** → **Deploy a public app from GitHub**.
+2. Select this repository, branch `main`, and set **Main file path** to `deployment/app.py`.
+3. Under **Advanced settings**, select **Python `3.11`** (required by `scikit-learn==1.8.0` in `deployment/requirements.txt`) and click **Deploy**.
+
 ---
 
 ## 🌐 API Reference

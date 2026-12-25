@@ -182,3 +182,18 @@ def test_prediction_endpoint_invalid_input():
     del bad_input2["PageValues"]
     res2 = client.post("/api/predict", json=bad_input2)
     assert res2.status_code == 422
+
+
+def test_retrain_endpoint_protected(monkeypatch):
+    # Disabled when RETRAIN_API_KEY is unset
+    monkeypatch.delenv("RETRAIN_API_KEY", raising=False)
+    res_disabled = client.post("/api/retrain")
+    assert res_disabled.status_code == 503
+
+    # Rejects missing or invalid X-API-Key when RETRAIN_API_KEY is configured
+    monkeypatch.setenv("RETRAIN_API_KEY", "test-secret-key")
+    res_missing = client.post("/api/retrain")
+    assert res_missing.status_code == 403
+
+    res_wrong = client.post("/api/retrain", headers={"X-API-Key": "wrong-key"})
+    assert res_wrong.status_code == 403
